@@ -10,33 +10,161 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AppAnalysisRouteImport } from './routes/app.analysis'
+import { Route as AppAssessmentRouteImport } from './routes/app.assessment'
+import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppInterestsRouteImport } from './routes/app.interests'
+import { Route as AppCareersIndexRouteImport } from './routes/app.careers.index'
+import { Route as AppCareersCareerIdRouteImport } from './routes/app.careers.$careerId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAnalysisRoute = AppAnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAssessmentRoute = AppAssessmentRouteImport.update({
+  id: '/assessment',
+  path: '/assessment',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInterestsRoute = AppInterestsRouteImport.update({
+  id: '/interests',
+  path: '/interests',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCareersIndexRoute = AppCareersIndexRouteImport.update({
+  id: '/careers/',
+  path: '/careers/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCareersCareerIdRoute = AppCareersCareerIdRouteImport.update({
+  id: '/careers/$careerId',
+  path: '/careers/$careerId',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/signup': typeof SignupRoute
+  '/app/analysis': typeof AppAnalysisRoute
+  '/app/assessment': typeof AppAssessmentRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/interests': typeof AppInterestsRoute
+  '/app/careers/$careerId': typeof AppCareersCareerIdRoute
+  '/app/careers/': typeof AppCareersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/signup': typeof SignupRoute
+  '/app/analysis': typeof AppAnalysisRoute
+  '/app/assessment': typeof AppAssessmentRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/interests': typeof AppInterestsRoute
+  '/app/careers/$careerId': typeof AppCareersCareerIdRoute
+  '/app/careers': typeof AppCareersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/onboarding': typeof OnboardingRoute
+  '/signup': typeof SignupRoute
+  '/app/analysis': typeof AppAnalysisRoute
+  '/app/assessment': typeof AppAssessmentRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/interests': typeof AppInterestsRoute
+  '/app/careers/$careerId': typeof AppCareersCareerIdRoute
+  '/app/careers/': typeof AppCareersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/onboarding'
+    | '/signup'
+    | '/app/analysis'
+    | '/app/assessment'
+    | '/app/dashboard'
+    | '/app/interests'
+    | '/app/careers/$careerId'
+    | '/app/careers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/onboarding'
+    | '/signup'
+    | '/app/analysis'
+    | '/app/assessment'
+    | '/app/dashboard'
+    | '/app/interests'
+    | '/app/careers/$careerId'
+    | '/app/careers'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/onboarding'
+    | '/signup'
+    | '/app/analysis'
+    | '/app/assessment'
+    | '/app/dashboard'
+    | '/app/interests'
+    | '/app/careers/$careerId'
+    | '/app/careers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  OnboardingRoute: typeof OnboardingRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +176,105 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/analysis': {
+      id: '/app/analysis'
+      path: '/analysis'
+      fullPath: '/app/analysis'
+      preLoaderRoute: typeof AppAnalysisRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/assessment': {
+      id: '/app/assessment'
+      path: '/assessment'
+      fullPath: '/app/assessment'
+      preLoaderRoute: typeof AppAssessmentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/interests': {
+      id: '/app/interests'
+      path: '/interests'
+      fullPath: '/app/interests'
+      preLoaderRoute: typeof AppInterestsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/careers/': {
+      id: '/app/careers/'
+      path: '/careers'
+      fullPath: '/app/careers/'
+      preLoaderRoute: typeof AppCareersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/careers/$careerId': {
+      id: '/app/careers/$careerId'
+      path: '/careers/$careerId'
+      fullPath: '/app/careers/$careerId'
+      preLoaderRoute: typeof AppCareersCareerIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAnalysisRoute: typeof AppAnalysisRoute
+  AppAssessmentRoute: typeof AppAssessmentRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppInterestsRoute: typeof AppInterestsRoute
+  AppCareersCareerIdRoute: typeof AppCareersCareerIdRoute
+  AppCareersIndexRoute: typeof AppCareersIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAnalysisRoute: AppAnalysisRoute,
+  AppAssessmentRoute: AppAssessmentRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppInterestsRoute: AppInterestsRoute,
+  AppCareersCareerIdRoute: AppCareersCareerIdRoute,
+  AppCareersIndexRoute: AppCareersIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  OnboardingRoute: OnboardingRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
