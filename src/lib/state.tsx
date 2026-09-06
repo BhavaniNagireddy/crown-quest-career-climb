@@ -156,7 +156,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => setS(initial), []);
 
   const applyDemoStage = useCallback((rankIndex: number) => {
-    const rank = RANKS[Math.max(0, Math.min(RANKS.length - 1, rankIndex))];
+    const rank = RANKS[Math.max(0, Math.min(RANKS.length - 1, rankIndex))]!;
     const factor = rankIndex / (RANKS.length - 1);
     const pct = (base: number) => Math.min(100, Math.round(base * factor));
     const projectProgress: Record<string, number[]> = {};
@@ -167,7 +167,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       ...p,
       authed: true,
       hasSkills: p.hasSkills ?? true,
-      dreamRole: p.dreamRole ?? CAREERS[0].id,
+      dreamRole: p.dreamRole ?? CAREERS[0]!.id,
       branch: p.branch || "B.Tech Computer Science",
       gradYear: p.gradYear || "2027",
       dreamIndustry: p.dreamIndustry || "Artificial Intelligence",

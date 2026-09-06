@@ -22,7 +22,7 @@ export function rankForXp(xp: number) {
   RANKS.forEach((r, i) => {
     if (xp >= r.xp) index = i;
   });
-  return { index, rank: RANKS[index], next: RANKS[index + 1] ?? null };
+  return { index, rank: RANKS[index]!, next: RANKS[index + 1] ?? null };
 }
 
 export const ALL_SKILLS = [

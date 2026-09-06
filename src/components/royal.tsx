@@ -138,7 +138,7 @@ export function Meter({
 }
 
 export function RankBadge({ rankName, size = "md" }: { rankName: string; size?: "sm" | "md" | "lg" }) {
-  const rank = RANKS.find((r) => r.name === rankName) ?? RANKS[0];
+  const rank = RANKS.find((r) => r.name === rankName) ?? RANKS[0]!;
   const dims = size === "lg" ? "h-16 w-16 text-sm" : size === "sm" ? "h-8 w-8 text-[9px]" : "h-11 w-11 text-[10px]";
   return (
     <div
