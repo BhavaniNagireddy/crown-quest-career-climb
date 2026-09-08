@@ -18,10 +18,15 @@ import { Route as AppAnalysisRouteImport } from './routes/app.analysis'
 import { Route as AppAssessmentRouteImport } from './routes/app.assessment'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
 import { Route as AppDreamRoleRouteImport } from './routes/app.dream-role'
+import { Route as AppImproveRouteImport } from './routes/app.improve'
 import { Route as AppInterestsRouteImport } from './routes/app.interests'
 import { Route as AppJourneyRouteImport } from './routes/app.journey'
 import { Route as AppLearnRouteImport } from './routes/app.learn'
+import { Route as AppResultRouteImport } from './routes/app.result'
+import { Route as AppRetestRouteImport } from './routes/app.retest'
+import { Route as AppRewardsRouteImport } from './routes/app.rewards'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
+import { Route as AppSkillsRouteImport } from './routes/app.skills'
 import { Route as AppTestRouteImport } from './routes/app.test'
 import { Route as AppCareersIndexRouteImport } from './routes/app.careers.index'
 import { Route as AppCareersCareerIdRouteImport } from './routes/app.careers.$careerId'
@@ -71,6 +76,11 @@ const AppDreamRoleRoute = AppDreamRoleRouteImport.update({
   path: '/dream-role',
   getParentRoute: () => AppRoute,
 } as any)
+const AppImproveRoute = AppImproveRouteImport.update({
+  id: '/improve',
+  path: '/improve',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppInterestsRoute = AppInterestsRouteImport.update({
   id: '/interests',
   path: '/interests',
@@ -86,9 +96,29 @@ const AppLearnRoute = AppLearnRouteImport.update({
   path: '/learn',
   getParentRoute: () => AppRoute,
 } as any)
+const AppResultRoute = AppResultRouteImport.update({
+  id: '/result',
+  path: '/result',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRetestRoute = AppRetestRouteImport.update({
+  id: '/retest',
+  path: '/retest',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRewardsRoute = AppRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRoadmapRoute = AppRoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSkillsRoute = AppSkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
   getParentRoute: () => AppRoute,
 } as any)
 const AppTestRoute = AppTestRouteImport.update({
@@ -117,10 +147,15 @@ export interface FileRoutesByFullPath {
   '/app/assessment': typeof AppAssessmentRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/dream-role': typeof AppDreamRoleRoute
+  '/app/improve': typeof AppImproveRoute
   '/app/interests': typeof AppInterestsRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/learn': typeof AppLearnRoute
+  '/app/result': typeof AppResultRoute
+  '/app/retest': typeof AppRetestRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
+  '/app/skills': typeof AppSkillsRoute
   '/app/test': typeof AppTestRoute
   '/app/careers/$careerId': typeof AppCareersCareerIdRoute
   '/app/careers/': typeof AppCareersIndexRoute
@@ -135,10 +170,15 @@ export interface FileRoutesByTo {
   '/app/assessment': typeof AppAssessmentRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/dream-role': typeof AppDreamRoleRoute
+  '/app/improve': typeof AppImproveRoute
   '/app/interests': typeof AppInterestsRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/learn': typeof AppLearnRoute
+  '/app/result': typeof AppResultRoute
+  '/app/retest': typeof AppRetestRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
+  '/app/skills': typeof AppSkillsRoute
   '/app/test': typeof AppTestRoute
   '/app/careers/$careerId': typeof AppCareersCareerIdRoute
   '/app/careers': typeof AppCareersIndexRoute
@@ -154,10 +194,15 @@ export interface FileRoutesById {
   '/app/assessment': typeof AppAssessmentRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/dream-role': typeof AppDreamRoleRoute
+  '/app/improve': typeof AppImproveRoute
   '/app/interests': typeof AppInterestsRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/learn': typeof AppLearnRoute
+  '/app/result': typeof AppResultRoute
+  '/app/retest': typeof AppRetestRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
+  '/app/skills': typeof AppSkillsRoute
   '/app/test': typeof AppTestRoute
   '/app/careers/$careerId': typeof AppCareersCareerIdRoute
   '/app/careers/': typeof AppCareersIndexRoute
@@ -174,10 +219,15 @@ export interface FileRouteTypes {
     | '/app/assessment'
     | '/app/dashboard'
     | '/app/dream-role'
+    | '/app/improve'
     | '/app/interests'
     | '/app/journey'
     | '/app/learn'
+    | '/app/result'
+    | '/app/retest'
+    | '/app/rewards'
     | '/app/roadmap'
+    | '/app/skills'
     | '/app/test'
     | '/app/careers/$careerId'
     | '/app/careers/'
@@ -192,10 +242,15 @@ export interface FileRouteTypes {
     | '/app/assessment'
     | '/app/dashboard'
     | '/app/dream-role'
+    | '/app/improve'
     | '/app/interests'
     | '/app/journey'
     | '/app/learn'
+    | '/app/result'
+    | '/app/retest'
+    | '/app/rewards'
     | '/app/roadmap'
+    | '/app/skills'
     | '/app/test'
     | '/app/careers/$careerId'
     | '/app/careers'
@@ -210,10 +265,15 @@ export interface FileRouteTypes {
     | '/app/assessment'
     | '/app/dashboard'
     | '/app/dream-role'
+    | '/app/improve'
     | '/app/interests'
     | '/app/journey'
     | '/app/learn'
+    | '/app/result'
+    | '/app/retest'
+    | '/app/rewards'
     | '/app/roadmap'
+    | '/app/skills'
     | '/app/test'
     | '/app/careers/$careerId'
     | '/app/careers/'
@@ -292,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDreamRoleRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/improve': {
+      id: '/app/improve'
+      path: '/improve'
+      fullPath: '/app/improve'
+      preLoaderRoute: typeof AppImproveRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/interests': {
       id: '/app/interests'
       path: '/interests'
@@ -313,11 +380,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLearnRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/result': {
+      id: '/app/result'
+      path: '/result'
+      fullPath: '/app/result'
+      preLoaderRoute: typeof AppResultRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/retest': {
+      id: '/app/retest'
+      path: '/retest'
+      fullPath: '/app/retest'
+      preLoaderRoute: typeof AppRetestRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rewards': {
+      id: '/app/rewards'
+      path: '/rewards'
+      fullPath: '/app/rewards'
+      preLoaderRoute: typeof AppRewardsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/roadmap': {
       id: '/app/roadmap'
       path: '/roadmap'
       fullPath: '/app/roadmap'
       preLoaderRoute: typeof AppRoadmapRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/skills': {
+      id: '/app/skills'
+      path: '/skills'
+      fullPath: '/app/skills'
+      preLoaderRoute: typeof AppSkillsRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/test': {
@@ -349,10 +444,15 @@ interface AppRouteChildren {
   AppAssessmentRoute: typeof AppAssessmentRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppDreamRoleRoute: typeof AppDreamRoleRoute
+  AppImproveRoute: typeof AppImproveRoute
   AppInterestsRoute: typeof AppInterestsRoute
   AppJourneyRoute: typeof AppJourneyRoute
   AppLearnRoute: typeof AppLearnRoute
+  AppResultRoute: typeof AppResultRoute
+  AppRetestRoute: typeof AppRetestRoute
+  AppRewardsRoute: typeof AppRewardsRoute
   AppRoadmapRoute: typeof AppRoadmapRoute
+  AppSkillsRoute: typeof AppSkillsRoute
   AppTestRoute: typeof AppTestRoute
   AppCareersCareerIdRoute: typeof AppCareersCareerIdRoute
   AppCareersIndexRoute: typeof AppCareersIndexRoute
@@ -363,10 +463,15 @@ const AppRouteChildren: AppRouteChildren = {
   AppAssessmentRoute: AppAssessmentRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppDreamRoleRoute: AppDreamRoleRoute,
+  AppImproveRoute: AppImproveRoute,
   AppInterestsRoute: AppInterestsRoute,
   AppJourneyRoute: AppJourneyRoute,
   AppLearnRoute: AppLearnRoute,
+  AppResultRoute: AppResultRoute,
+  AppRetestRoute: AppRetestRoute,
+  AppRewardsRoute: AppRewardsRoute,
   AppRoadmapRoute: AppRoadmapRoute,
+  AppSkillsRoute: AppSkillsRoute,
   AppTestRoute: AppTestRoute,
   AppCareersCareerIdRoute: AppCareersCareerIdRoute,
   AppCareersIndexRoute: AppCareersIndexRoute,
