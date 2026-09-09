@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AppAnalysisRouteImport } from './routes/app.analysis'
+import { Route as AppArchitectureRouteImport } from './routes/app.architecture'
 import { Route as AppAssessmentRouteImport } from './routes/app.assessment'
 import { Route as AppCoachRouteImport } from './routes/app.coach'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
@@ -23,8 +24,12 @@ import { Route as AppImproveRouteImport } from './routes/app.improve'
 import { Route as AppInterestsRouteImport } from './routes/app.interests'
 import { Route as AppJobsRouteImport } from './routes/app.jobs'
 import { Route as AppJourneyRouteImport } from './routes/app.journey'
+import { Route as AppKingRouteImport } from './routes/app.king'
+import { Route as AppLeaderboardRouteImport } from './routes/app.leaderboard'
 import { Route as AppLearnRouteImport } from './routes/app.learn'
 import { Route as AppMarketRouteImport } from './routes/app.market'
+import { Route as AppPassportRouteImport } from './routes/app.passport'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppProjectsRouteImport } from './routes/app.projects'
 import { Route as AppReadinessRouteImport } from './routes/app.readiness'
 import { Route as AppResultRouteImport } from './routes/app.result'
@@ -64,6 +69,11 @@ const SignupRoute = SignupRouteImport.update({
 const AppAnalysisRoute = AppAnalysisRouteImport.update({
   id: '/analysis',
   path: '/analysis',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppArchitectureRoute = AppArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAssessmentRoute = AppAssessmentRouteImport.update({
@@ -106,6 +116,16 @@ const AppJourneyRoute = AppJourneyRouteImport.update({
   path: '/journey',
   getParentRoute: () => AppRoute,
 } as any)
+const AppKingRoute = AppKingRouteImport.update({
+  id: '/king',
+  path: '/king',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeaderboardRoute = AppLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLearnRoute = AppLearnRouteImport.update({
   id: '/learn',
   path: '/learn',
@@ -114,6 +134,16 @@ const AppLearnRoute = AppLearnRouteImport.update({
 const AppMarketRoute = AppMarketRouteImport.update({
   id: '/market',
   path: '/market',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPassportRoute = AppPassportRouteImport.update({
+  id: '/passport',
+  path: '/passport',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProjectsRoute = AppProjectsRouteImport.update({
@@ -174,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/app/analysis': typeof AppAnalysisRoute
+  '/app/architecture': typeof AppArchitectureRoute
   '/app/assessment': typeof AppAssessmentRoute
   '/app/coach': typeof AppCoachRoute
   '/app/dashboard': typeof AppDashboardRoute
@@ -182,8 +213,12 @@ export interface FileRoutesByFullPath {
   '/app/interests': typeof AppInterestsRoute
   '/app/jobs': typeof AppJobsRoute
   '/app/journey': typeof AppJourneyRoute
+  '/app/king': typeof AppKingRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/learn': typeof AppLearnRoute
   '/app/market': typeof AppMarketRoute
+  '/app/passport': typeof AppPassportRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/projects': typeof AppProjectsRoute
   '/app/readiness': typeof AppReadinessRoute
   '/app/result': typeof AppResultRoute
@@ -202,6 +237,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/app/analysis': typeof AppAnalysisRoute
+  '/app/architecture': typeof AppArchitectureRoute
   '/app/assessment': typeof AppAssessmentRoute
   '/app/coach': typeof AppCoachRoute
   '/app/dashboard': typeof AppDashboardRoute
@@ -210,8 +246,12 @@ export interface FileRoutesByTo {
   '/app/interests': typeof AppInterestsRoute
   '/app/jobs': typeof AppJobsRoute
   '/app/journey': typeof AppJourneyRoute
+  '/app/king': typeof AppKingRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/learn': typeof AppLearnRoute
   '/app/market': typeof AppMarketRoute
+  '/app/passport': typeof AppPassportRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/projects': typeof AppProjectsRoute
   '/app/readiness': typeof AppReadinessRoute
   '/app/result': typeof AppResultRoute
@@ -231,6 +271,7 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/app/analysis': typeof AppAnalysisRoute
+  '/app/architecture': typeof AppArchitectureRoute
   '/app/assessment': typeof AppAssessmentRoute
   '/app/coach': typeof AppCoachRoute
   '/app/dashboard': typeof AppDashboardRoute
@@ -239,8 +280,12 @@ export interface FileRoutesById {
   '/app/interests': typeof AppInterestsRoute
   '/app/jobs': typeof AppJobsRoute
   '/app/journey': typeof AppJourneyRoute
+  '/app/king': typeof AppKingRoute
+  '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/learn': typeof AppLearnRoute
   '/app/market': typeof AppMarketRoute
+  '/app/passport': typeof AppPassportRoute
+  '/app/profile': typeof AppProfileRoute
   '/app/projects': typeof AppProjectsRoute
   '/app/readiness': typeof AppReadinessRoute
   '/app/result': typeof AppResultRoute
@@ -261,6 +306,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/signup'
     | '/app/analysis'
+    | '/app/architecture'
     | '/app/assessment'
     | '/app/coach'
     | '/app/dashboard'
@@ -269,8 +315,12 @@ export interface FileRouteTypes {
     | '/app/interests'
     | '/app/jobs'
     | '/app/journey'
+    | '/app/king'
+    | '/app/leaderboard'
     | '/app/learn'
     | '/app/market'
+    | '/app/passport'
+    | '/app/profile'
     | '/app/projects'
     | '/app/readiness'
     | '/app/result'
@@ -289,6 +339,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/signup'
     | '/app/analysis'
+    | '/app/architecture'
     | '/app/assessment'
     | '/app/coach'
     | '/app/dashboard'
@@ -297,8 +348,12 @@ export interface FileRouteTypes {
     | '/app/interests'
     | '/app/jobs'
     | '/app/journey'
+    | '/app/king'
+    | '/app/leaderboard'
     | '/app/learn'
     | '/app/market'
+    | '/app/passport'
+    | '/app/profile'
     | '/app/projects'
     | '/app/readiness'
     | '/app/result'
@@ -317,6 +372,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/signup'
     | '/app/analysis'
+    | '/app/architecture'
     | '/app/assessment'
     | '/app/coach'
     | '/app/dashboard'
@@ -325,8 +381,12 @@ export interface FileRouteTypes {
     | '/app/interests'
     | '/app/jobs'
     | '/app/journey'
+    | '/app/king'
+    | '/app/leaderboard'
     | '/app/learn'
     | '/app/market'
+    | '/app/passport'
+    | '/app/profile'
     | '/app/projects'
     | '/app/readiness'
     | '/app/result'
@@ -391,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAnalysisRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/architecture': {
+      id: '/app/architecture'
+      path: '/architecture'
+      fullPath: '/app/architecture'
+      preLoaderRoute: typeof AppArchitectureRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/assessment': {
       id: '/app/assessment'
       path: '/assessment'
@@ -447,6 +514,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJourneyRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/king': {
+      id: '/app/king'
+      path: '/king'
+      fullPath: '/app/king'
+      preLoaderRoute: typeof AppKingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/leaderboard': {
+      id: '/app/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/app/leaderboard'
+      preLoaderRoute: typeof AppLeaderboardRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/learn': {
       id: '/app/learn'
       path: '/learn'
@@ -459,6 +540,20 @@ declare module '@tanstack/react-router' {
       path: '/market'
       fullPath: '/app/market'
       preLoaderRoute: typeof AppMarketRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/passport': {
+      id: '/app/passport'
+      path: '/passport'
+      fullPath: '/app/passport'
+      preLoaderRoute: typeof AppPassportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/projects': {
@@ -536,6 +631,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAnalysisRoute: typeof AppAnalysisRoute
+  AppArchitectureRoute: typeof AppArchitectureRoute
   AppAssessmentRoute: typeof AppAssessmentRoute
   AppCoachRoute: typeof AppCoachRoute
   AppDashboardRoute: typeof AppDashboardRoute
@@ -544,8 +640,12 @@ interface AppRouteChildren {
   AppInterestsRoute: typeof AppInterestsRoute
   AppJobsRoute: typeof AppJobsRoute
   AppJourneyRoute: typeof AppJourneyRoute
+  AppKingRoute: typeof AppKingRoute
+  AppLeaderboardRoute: typeof AppLeaderboardRoute
   AppLearnRoute: typeof AppLearnRoute
   AppMarketRoute: typeof AppMarketRoute
+  AppPassportRoute: typeof AppPassportRoute
+  AppProfileRoute: typeof AppProfileRoute
   AppProjectsRoute: typeof AppProjectsRoute
   AppReadinessRoute: typeof AppReadinessRoute
   AppResultRoute: typeof AppResultRoute
@@ -560,6 +660,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAnalysisRoute: AppAnalysisRoute,
+  AppArchitectureRoute: AppArchitectureRoute,
   AppAssessmentRoute: AppAssessmentRoute,
   AppCoachRoute: AppCoachRoute,
   AppDashboardRoute: AppDashboardRoute,
@@ -568,8 +669,12 @@ const AppRouteChildren: AppRouteChildren = {
   AppInterestsRoute: AppInterestsRoute,
   AppJobsRoute: AppJobsRoute,
   AppJourneyRoute: AppJourneyRoute,
+  AppKingRoute: AppKingRoute,
+  AppLeaderboardRoute: AppLeaderboardRoute,
   AppLearnRoute: AppLearnRoute,
   AppMarketRoute: AppMarketRoute,
+  AppPassportRoute: AppPassportRoute,
+  AppProfileRoute: AppProfileRoute,
   AppProjectsRoute: AppProjectsRoute,
   AppReadinessRoute: AppReadinessRoute,
   AppResultRoute: AppResultRoute,
