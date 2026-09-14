@@ -15,7 +15,7 @@ export const Route = createFileRoute("/app/architecture")({
 });
 
 type Layer = {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   name: string;
   tint: string;
   blurb: string;
@@ -139,7 +139,7 @@ function ArchitecturePage() {
       <div className="space-y-2">
         {layers.map((l, i) => (
           <div key={l.name}>
-            <Panel style-data={l.tint} className="p-5" >
+            <Panel className="p-5">
               <div className="flex flex-wrap items-center gap-3">
                 <span
                   className="flex h-10 w-10 items-center justify-center rounded-xl"
