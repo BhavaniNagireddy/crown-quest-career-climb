@@ -15,7 +15,7 @@ export const Route = createFileRoute("/app/architecture")({
 });
 
 type Layer = {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   name: string;
   tint: string;
   blurb: string;
